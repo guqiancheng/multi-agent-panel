@@ -15,20 +15,38 @@
 - 两个 AI 同时改一个文件，代码互相覆盖、合并冲突修到怀疑人生；
 - 让 AI 自测，它永远自信满满地说“完美通过”，一跑全是坑；
 - 某个平台额度用完了换个窗口，上下文全丢，重新解释项目背景半小时；
-- 任务越拆越碎，自己每天像个打杂的，复制报错、盯进度、手动管分支，比自己写代码还累。
+- 全自动 Agent 框架像个黑盒，一觉醒来改烂半个仓库还烧光了额度。
 
 **Multi-Agent Panel** 是一套在真实全栈 + 移动端中大型项目里实战打磨出来的**跨平台多 AI 工程协作协议**。它把现代科技公司的**科层分工与治理机制**搬进了多 AI 协作里：
 
 - **你是 CEO / 研发负责人（VP of Engineering）**：不写业务代码，不记琐碎路径，只负责**定里程碑方向、审批派发工单、挑选审计报告、验收阶段性成果并拍板合入**。
-- **主控台 AI（任意一个会话窗口）= PMO 总监 / 幕僚长（Chief of Staff）**：管规划、管全局进度表、分配隔离工位（worktree）、巡检在途进度、做合入前合规审查并清理现场。额度用完？换个平台说一句「你现在是主控台」，30 秒无损交接。
-- **开发 AI = 一线研发小组**：在专属隔离分支/工作树里按工单开发，严禁越权改文件，写完跑通轻量验证并提交，**自动在回复末尾生成下一环节的“标准流转工单（模板）”递给你**。
-- **独立检验 AI = 独立 QA / 架构审计组**：你可以把同一份提交**同时派发给 2~3 个不同平台/模型背靠背并行评审**！他们只读不改、不提交代码，把审计报告放进“零冲突收件箱”，同样在文末把下一棒工单递给你。
-
-**日常最大乐趣**：你完全不需要反复手写长提示词，只需要像经营一家研发公司一样——**看 PMO 递上来的看板、把上一个部门自动填好的标准工单直接复制转发给下一个部门**，看着整条研发流水线有条不紊地往前推。
+- **主控台 AI（任意一个会话窗口）= PMO 总监 / 幕僚长（Chief of Staff）**：管规划、管全局进度表、分配隔离工位（worktree）、巡检在途进度、做合入前合规审查并清理现场。
+- **开发 AI = 一线研发小组**：在专属隔离分支/工作树里按工单开发，写完跑通轻量验证并提交，**自动在回复末尾生成下一环节的“标准流转工单（模板）”递给你**。
+- **独立检验 AI = 独立 QA / 架构审计组**：对同一份提交**背靠背并行评审**，只读不改、不提交代码，同样在文末把下一棒工单递给你。
 
 ---
 
-### 一、用「里程碑 + 人工闸门」管大局，不陷进琐碎任务里
+### 一、为什么是 Multi-Agent Panel？五大核心卖点
+
+不同于容易失控、绑定单一工具的“黑盒全自动 Agent 框架”，本协议专为**真实可控的工程交付**而生：
+
+1. **无耦合跨平台接管（换工具、换账号 30 秒无缝交接）**
+   不绑定任何单一 IDE 或模型。某个平台额度用光了？在任意新平台打开仓库说一句「你现在是主控台」，PMO 自动读取主分支与精简现场 `MASTER_CONSOLE_STATE.md` 立即接班，**完全不依赖旧聊天历史**。
+2. **并行评审零冲突（独立收件箱机制）**
+   告别“让写代码的 AI 自己夸自己”。同一份提交可同时派发给多个不同模型/平台并行审计；报告只落盘到 `.gitignore` 忽略的 `docs/reviews/inbox/` 并在回复正文完整输出，**严禁核验者改代码或提交**，零合并冲突，合入时一次性清场。
+3. **企业级防失控护栏（不越权、不死循环、不吹毛求疵）**
+   - **路径白名单授权**：严格限定每项任务能改的文件范围，杜绝多 AI 并行踩踏；
+   - **R3 架构熔断**：同一任务修到第 3 轮仍未过或同类机制反复失效，自动叫停局部打补丁，先做跨轮根因盘点；
+   - **定级现实校准**：仅真实可触发的功能/体验/数据风险才阻断合入，防止 AI 拿纯理论吹毛求疵；
+   - **工单去模型名**：交接模板正文不写死模型名，调度与模型解耦，随时自由指派。
+4. **Git 事实强溯源（只信代码证据，不轻信 AI 口头汇报）**
+   通过标准化 Commit Trailer（`Task / Round / Agent / Role / Target-Commit / Adopted-Report`），主控台仅凭 Git 历史即可交叉核验真实进度与交付归属，彻底杜绝 AI “口头宣称已完成”。
+5. **人类在环，掌控全局（Human-in-the-Loop）**
+   拒绝失控的“全自动盲盒烧钱”。所有关键节点——**里程碑规划、派发工单、批准修复、采纳哪份审计报告、合入主干、人工 Gate 验收**——均由你一句话拍板；AI 负责执行脏活累活，并把确定性的下一阶段标准工单递到你手上。
+
+---
+
+### 二、用「里程碑 + 人工闸门」管大局，不陷进琐碎任务里
 
 如果一个项目只有几十条零散的任务，管理成本会瞬间爆炸。本协议把项目按现代研发节奏分成三层：
 
@@ -40,7 +58,7 @@
 
 ---
 
-### 二、你日常真正会用到的 6 句管理口令
+### 三、你日常真正会用到的 6 句管理口令
 
 底层同步 Excel、安全清理 worktree 的 Python 脚本，**平时都是主控台（PMO）自己去跑的，你根本不用手敲**。你每天只需要在**主控台窗口**里下达这 6 句指令：
 
@@ -55,7 +73,7 @@
 
 ---
 
-### 三、实战 Demo：体验一趟“CEO 调度多部门”的标准工单流转
+### 四、实战 Demo：体验一趟“CEO 调度多部门”的标准工单流转
 
 假设 `M2` 里程碑下有一个任务 `M2-1：管理员登录与赛事 CRUD`。看看你在不同 AI 平台之间是怎么靠**标准流转工单（模板）**轻松跑完闭环的：
 
@@ -109,32 +127,26 @@ D:/worktrees/m2-1｜feat/M2-admin-crud｜基准 a1b2c3d。先读 main 最新 AGE
 
 ---
 
-### 四、这套组织体系为什么能稳稳跑通几十个任务不翻车？
+### 五、架构一览：双层结构 + 双档模式
 
-#### 1. 双层结构 + 六组核心文件
-本仓库采用**双层结构**：全局安装的是 **Skill 层（公司治理手册与工具箱）**；在具体业务项目初始化后，生成 **项目层（该项目的规章制度与进度表）**——哪怕临时引入不支持 Skill 的网页端 AI，只要读项目里的文件，照样 100% 遵守流程：
+本仓库采用**双层结构**：全局安装 **Skill 层（公司治理手册与工具箱）**；在业务项目初始化后生成 **项目层（该项目的规章制度与进度表）**——哪怕临时拉入不支持 Skill 的网页端 AI，只要读项目文件就能 100% 遵守同一套流程：
 
 | 文件 | 组织角色 | 核心职责 |
 | --- | --- | --- |
-| `AGENTS.md` | **公司章程（唯一规则源）** | 7 条协作铁律、一句话交接 PMO、R3 架构熔断、定级现实校准、中文结构化 Git Commit & Trailer 规范 + 项目私有约定。 |
+| `AGENTS.md` | **公司章程（唯一规则源）** | 7 条协作铁律、一句话交接 PMO、R3 架构熔断、定级现实校准、中文结构化 Commit & Trailer 规范 + 项目私有约定。 |
 | `docs/PLAYBOOK.md` | **标准作业程序（SOP）** | 5 套（完整模式）或 3 套（轻量模式）标准化流转工单、标准独立检验报告模板。 |
-| `SKILL.md` + `references/` | **PMO 工具箱（Skill 层）** | 渐进式按需加载：`planning.md`（里程碑与冷启动）、`master-console.md`（日常调度）、`templates.md`、`modes.md`，不浪费上下文。 |
-| `docs/MASTER_CONSOLE_STATE.md` | **值班交接日志** | 精简活跃态：只留「当前 1 条持有人 + 未闭环运行现场 + 未落库待裁决事项」，支撑任意平台一句话接管。 |
-| `docs/TASKS.csv` + `sync_tasks_xlsx.py` | **全局进度总表与可视化视图** | 主分支单写 CSV 状态机（待开发→开发中→待检验→待修复/待合入→检验通过/已取消）+ 纯 Python 零依赖自动生成彩色 Excel（不入库）。 |
-| `docs/reviews/inbox/` + `cleanup_worktree.py` | **审计收件箱与安全清理护栏** | `.gitignore` 忽略的并行评审收件箱；跨平台（Windows/macOS/Linux）三段式（预检→执行→复核）防误删清理脚本。 |
+| `SKILL.md` + `references/` | **PMO 工具箱（Skill 层）** | 渐进式按需加载：`planning.md`、`master-console.md`、`templates.md`、`modes.md`，不浪费上下文。 |
+| `docs/MASTER_CONSOLE_STATE.md` | **值班交接日志** | 精简活跃态：只留「当前 1 条持有人 + 未闭环运行现场 + 未落库待裁决事项」，支撑跨平台秒级接管。 |
+| `docs/TASKS.csv` + `sync_tasks_xlsx.py` | **全局进度总表与可视化视图** | 主分支单写 CSV 状态机 + 纯 Python 零依赖自动生成彩色 Excel（不入库）。 |
+| `docs/reviews/inbox/` + `cleanup_worktree.py` | **审计收件箱与安全清理护栏** | `.gitignore` 忽略的并行评审收件箱；跨平台（Windows/macOS/Linux）三段式安全清理脚本。 |
 
-#### 2. 五大实战硬核机制
-1. **无耦合跨平台接管**：不依赖旧聊天历史，额度耗尽或想换平台，只需一句「你现在是主控台」。
-2. **并行评审零冲突（收件箱机制）**：同一提交可同时派给多名 AI 背靠背审计，报告落盘被忽略的 `docs/reviews/inbox/` 且正文完整输出，零 Git 冲突，合入时统一清理。
-3. **防失控治理护栏**：路径白名单授权、**R3 架构熔断**（到第 3 轮仍未过或同类反复复发即叫停局部修补、转根因盘点）、**定级现实校准**（杜绝 AI 拿纯理论吹毛求疵阻断合入）、工单正文去模型名。
-4. **Git 事实强溯源**：Commit Trailer（`Task / Round / Agent / Role / Target-Commit / Adopted-Report`）让 PMO 只信 Git 证据，不轻信口头汇报。
-5. **双档模式随时切换**：
-   - **完整模式（`full`）**：独立 `git worktree` + CSV/Excel 双视图 + 5 套工单 + 里程碑与 Gate，适合中大型多任务并行项目。
-   - **轻量模式（`lite`）**：普通功能分支 + 精简 `TASKS.csv` + 3 套工单，适合小型或快节奏项目，随时可平滑升级为 `full`。
+**双档模式随时切换**：
+- **完整模式（`full`）**：独立 `git worktree` + CSV/Excel 双视图 + 5 套工单 + 里程碑与 Gate，适合中大型多任务并行项目。
+- **轻量模式（`lite`）**：普通功能分支 + 精简 `TASKS.csv` + 3 套工单，适合小型或快节奏项目，随时可平滑升级为 `full`。
 
 ---
 
-### 五、30 秒上手
+### 六、30 秒上手
 
 #### 1. 安装 Skill 到你的 AI 平台
 克隆本仓库后，放入（或软链/Junction 到）对应平台的全局 Skills 目录：
@@ -166,40 +178,40 @@ D:/worktrees/m2-1｜feat/M2-admin-crud｜基准 a1b2c3d。先读 main 最新 AGE
 
 > **Stop babysitting one AI window at a time. Organize all your AI coding platforms into a modern engineering organization—and run it like a CEO / VP of Engineering.**
 
-Using Antigravity, Claude Code, Codex, OpenCode, Trae, Cursor, and web LLMs simultaneously often creates chaos: conflicting edits, self-reviewing AIs claiming "looks good," lost context when hitting rate limits, and a flood of fragmented tasks.
+Using Antigravity, Claude Code, Codex, OpenCode, Trae, Cursor, and web LLMs simultaneously often creates chaos: conflicting edits, self-reviewing AIs claiming "looks good," lost context when hitting rate limits, and black-box autonomous loops that burn tokens and break codebases.
 
 **Multi-Agent Panel** brings **modern engineering org structure and governance** to cross-platform multi-agent workflows:
 
-- **You = CEO / Engineering Lead**: You set milestone goals, approve dispatches, pick the winning audit report, sign off on human Gates, and give the final merge approval.
-- **Master Console (any AI session) = PMO Director / Chief of Staff**: Runs planning (`plan`), owns the single-writer task table (`TASKS.csv`), provisions isolated worktrees, audits progress, preflights merges, and cleans up. Hit a quota limit? Open another platform and say `"You are now the Master Console"` for a 30-second stateless takeover.
+- **You = CEO / Engineering Lead**: Set milestone goals, approve dispatches, pick the winning audit report, sign off on human Gates, and give final merge approval.
+- **Master Console (any AI session) = PMO Director / Chief of Staff**: Runs planning (`plan`), owns the single-writer task table (`TASKS.csv`), provisions isolated worktrees, audits progress, preflights merges, and cleans up.
 - **Dev Agents = Engineering Squads**: Build inside isolated branches/worktrees with strict path allowlists, run lightweight checks, commit, stop writing, and **automatically emit the ready-to-paste next-stage handoff ticket**.
-- **Independent Reviewers = Independent QA / Code Audit Panel**: Send the exact same commit to **2–3 different models in parallel**. They never edit tracked files or commit—they write reports to a git-ignored inbox (`docs/reviews/inbox/`) and emit the next-stage ticket.
+- **Independent Reviewers = Independent QA / Code Audit Panel**: Review the exact same commit in parallel—read-only, zero commits—and emit the next-stage ticket.
 
-**The daily experience**: Instead of hand-crafting long prompts, you simply forward the pre-filled handoff ticket from one department (AI platform) to the next and steer the org from the dashboard.
+### 1. Why Multi-Agent Panel? 5 Core Strengths
 
-### 1. Milestones & Human Gates (No Task-List Chaos)
+1. **Decoupled Cross-Platform Takeover**: Not locked to any single IDE or model. Hit a quota limit? Open any other platform and say `"You are now the Master Console"`—it reads `main` + `MASTER_CONSOLE_STATE.md` and takes over in 30 seconds with zero reliance on prior chat history.
+2. **Zero-Conflict Parallel Review Inbox**: Send the same commit to 2–3 different models concurrently. Reviewers write to a git-ignored inbox (`docs/reviews/inbox/`) and echo the full report in chat—never editing tracked files or committing. Cleared cleanly upon merge.
+3. **Enterprise-Grade Anti-Runaway Guardrails**: Strict path allowlists prevent overlapping edits; **R3 architecture circuit breaker** stops endless patch loops by Round 3; **severity reality calibration** keeps theoretical nitpicks from blocking merges; **model-agnostic tickets** let you assign any model on the fly.
+4. **Git-Native Traceability**: Structured Commit Trailers (`Task / Round / Agent / Role / Target-Commit / Adopted-Report`) let the PMO cross-check real Git state instead of trusting an AI's verbal claim.
+5. **Human-in-the-Loop Control**: Every high-stakes decision—milestones, dispatches, fix approvals, winning review selection, merges, and human Gates—stays one sentence away from you, while AIs do the heavy lifting and prepare deterministic next-stage handoff tickets.
 
-Rather than drowning in dozens of micro-tasks, work is structured in three layers:
-1. **Milestones (`M0`, `M1`, `M2`…)**: Deliverable, demoable checkpoints (like quarterly OKRs)—e.g., M0 infrastructure spikes, M1 frozen contracts, M2 core vertical slice.
-2. **Human Gates (`GATE-0`, `GATE-1`…)**: End-of-milestone sign-off checkpoints where you verify real outcomes before unlocking the next milestone.
-3. **Isolated Tasks**: Non-overlapping path-scoped tickets inside each milestone that run in parallel safely.
+### 2. Milestones & Human Gates (Plus Cold-Start `plan`)
 
-**Cold-start friendly**: Even if a brand-new repo has no `TASKS.csv` or `AGENTS.md` yet, saying `"You are now the Master Console"` triggers an automatic self-check—bootstrapping the project (`full` or `lite`) and guiding you straight into **`plan`** to define milestones, Gates, and your initial task table.
+- **Milestones (`M0`, `M1`, `M2`…) + Human Gates (`GATE-0`, `GATE-1`…)**: Group dozens of micro-tasks into 3–5 demoable checkpoints, each verified by you before unlocking the next phase.
+- **Cold-start friendly**: Even if a brand-new repo has no `TASKS.csv` or `AGENTS.md` yet, saying `"You are now the Master Console"` triggers an automatic self-check—bootstrapping the project (`full` or `lite`) and entering **`plan`** to co-design milestones, Gates, and your initial task table.
 
-### 2. The 6 Management Commands You Actually Use
-
-Underlying Python helper scripts (`sync_tasks_xlsx.py`, `cleanup_worktree.py`) are invoked automatically by the Master Console. You only need 6 phrases:
+### 3. The 6 Management Commands You Actually Use
 
 | What you say to Master Console | What PMO does |
 | --- | --- |
-| **`You are now the Master Console`** (`你现在是主控台`) | Stateless takeover + cold-start self-check: bootstraps missing files, enters `plan` if `TASKS.csv` is empty, or reconciles Git & prints the Global Dashboard. |
+| **`You are now the Master Console`** (`你现在是主控台`) | Stateless takeover + cold-start self-check: bootstraps missing files, enters `plan` if `TASKS.csv` is empty, or prints the Global Dashboard. |
 | **`plan`** | Co-designs Milestones (`M0`/`M1`…), Human Gates, and conflict-free path-scoped tasks with you, then writes them into `docs/TASKS.csv`. |
-| **`status`** | Prints the Executive Dashboard: **Action Required** (ready to merge, pending review, pending fix, human gates) at the top, milestone summary below. |
-| **`scan`** | Audits all unmerged branches, worktrees, Git Commit Trailers, and `docs/reviews/inbox/` to catch completed work or handoff anomalies. |
-| **`dispatch`** | Read-only preview ("what can be dispatched?") or formal dispatch: creates isolated worktrees, marks `In Progress`, and emits ready-to-paste **Template 1**. |
-| **`merge`** (paste Template 4) | Preflights diff & path allowlists → `--no-ff` merges → clears inbox → updates `TASKS.csv` & colored local Excel → safely removes worktree & branch → prints updated dashboard. |
+| **`status`** | Prints the Executive Dashboard: **Action Required** at the top, milestone summary below. |
+| **`scan`** | Audits all unmerged branches, worktrees, Git Commit Trailers, and `docs/reviews/inbox/` for completed work or handoff anomalies. |
+| **`dispatch`** | Read-only preview or formal dispatch: creates isolated worktrees, marks `In Progress`, and emits ready-to-paste **Template 1**. |
+| **`merge`** (paste Template 4) | Preflights diff & path allowlists → `--no-ff` merges → clears inbox → updates `TASKS.csv` & local colored Excel → safely removes worktree & branch → prints updated dashboard. |
 
-### 3. End-to-End Ticket Flow (Demo)
+### 4. End-to-End Ticket Flow (Demo)
 
 ```text
 [You (CEO)] --("dispatch M2-1")------> [Master Console / PMO (Antigravity / OpenCode)]
@@ -215,7 +227,7 @@ Underlying Python helper scripts (`sync_tasks_xlsx.py`, `cleanup_worktree.py`) a
                      └─ PASS: Pick winning report, send [Template 4] to PMO -> Merge & Cleanup!
 ```
 
-### 4. Quick Start (30 Seconds)
+### 5. Quick Start (30 Seconds)
 
 1. **Install the Skill**: Clone or symlink this repo into your platform's global skills directory (`~/.gemini/antigravity/skills/multi-agent-panel`, `~/.claude/skills/multi-agent-panel`, `~/.codex/skills/multi-agent-panel`, etc.).
 2. **Start in Any Project**: Open an AI session in your target repo and say `"You are now the Master Console"` (or `"你现在是主控台"`), or bootstrap manually:
