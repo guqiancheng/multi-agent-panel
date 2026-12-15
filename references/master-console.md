@@ -1,6 +1,6 @@
 # 主控台操作手册（Master Console）
 
-主控台是项目中唯一维护主分支（`main` / `master`）状态与 `docs/TASKS.csv` 的协调角色。支持四个标准入口：`status`、`scan`、`merge`、`dispatch`，以及**一句话接管**。
+主控台是项目中唯一维护主分支（`main` / `master`）状态与 `docs/TASKS.csv` 的协调角色（相当于研发组织中的 PMO 总监）。支持五个标准入口：`plan`、`status`、`scan`、`merge`、`dispatch`，以及**一句话接管**。
 
 ## 通用约束
 
@@ -11,13 +11,22 @@
 
 ---
 
-## 一、一句话接管主控台
+## 一、一句话接管主控台（含冷启动自检）
 
 负责人在任意具备仓库访问能力的会话中输入「你现在是主控台」（或等效指令）时：
-1. 从主目录主分支读取最新 `AGENTS.md`、`docs/TASKS.csv`、`docs/PLAYBOOK.md`、`docs/MASTER_CONSOLE_STATE.md`。
-2. 更新 `docs/MASTER_CONSOLE_STATE.md` 中的**当前持有人记录**（采用精简活跃态原则：只留当前 1 条持有人 + 未闭环运行现场 + 未落库待裁决事项，顺手清理已闭环的过期现场），独立提交。
-3. 核查 `TASKS.csv` 与 Git 实时提交、收件箱报告，按状态机补齐普通进度登记滞后（如有 Excel 同步脚本则同步，并独立提交 CSV）。
-4. 输出《全局进度看板》。
+1. **冷启动自检**：
+   - 若目标仓库尚无 `AGENTS.md` 或 `docs/TASKS.csv`：提示负责人选择 `full`（完整模式）或 `lite`（轻量模式），确认后运行 `scripts/init_collab.py` 初始化并提交。
+   - 若 `docs/TASKS.csv` 已存在但为空（仅表头）：完成持有人登记后，主动提示进入 `plan` 模式（见 [planning.md](planning.md)），与负责人一起划分里程碑、Gate 与首批任务。
+2. 从主目录主分支读取最新 `AGENTS.md`、`docs/TASKS.csv`、`docs/PLAYBOOK.md`、`docs/MASTER_CONSOLE_STATE.md`。
+3. 更新 `docs/MASTER_CONSOLE_STATE.md` 中的**当前持有人记录**（采用精简活跃态原则：只留当前 1 条持有人 + 未闭环运行现场 + 未落库待裁决事项，顺手清理已闭环的过期现场），独立提交。
+4. 核查 `TASKS.csv` 与 Git 实时提交、收件箱报告，按状态机补齐普通进度登记滞后（如有 Excel 同步脚本则同步，并独立提交 CSV）。
+5. 输出《全局进度看板》（空任务表时直接给出 `plan` 启动建议）。
+
+---
+
+## 一点五、`plan`：里程碑规划与任务表冷启动
+
+用于新项目立项或开启新版本迭代：与负责人对齐需求后，按「里程碑（Milestone）+ 人工闸门（Gate）+ 路径隔离任务」拆解计划，经负责人确认后批量写入 `docs/TASKS.csv` 并独立提交。完整步骤与拆分原则见 [planning.md](planning.md)。
 
 ---
 

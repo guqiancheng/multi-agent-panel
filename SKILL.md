@@ -1,6 +1,6 @@
 ---
 name: multi-agent-panel
-description: Cross-platform multi-AI and multi-agent collaboration protocol with master-console orchestration, isolated task branches/worktrees, zero-commit parallel review inbox, CSV/Excel task state machine, and project bootstrapper. Use for multi-agent orchestration, master-console commands (status, scan, merge, dispatch, takeover), initializing collaboration in a new project, or generating handoff templates.
+description: Cross-platform multi-AI and multi-agent collaboration protocol with master-console orchestration, milestone planning (plan), isolated task branches/worktrees, zero-commit parallel review inbox, CSV/Excel task state machine, and project bootstrapper. Use for multi-agent orchestration, master-console commands (plan, status, scan, merge, dispatch, takeover), initializing collaboration in a new project, or generating handoff templates.
 ---
 
 # Multi-Agent Panel
@@ -30,8 +30,8 @@ description: Cross-platform multi-AI and multi-agent collaboration protocol with
 
 ## 按需加载指引
 
-- **初始化新项目协作环境**：运行 `python scripts/init_collab.py --target <项目目录> --mode full|lite`。
-- **主控台操作（`status` / `scan` / `merge` / `dispatch` / 一句话接管）**：阅读 [references/master-console.md](references/master-console.md)。
+- **冷启动初始化与里程碑规划（`plan`）**：目标项目无协作文件或 `TASKS.csv` 为空时，阅读 [references/planning.md](references/planning.md)，按需运行 `python scripts/init_collab.py --target <项目目录> --mode full|lite` 并与负责人共商里程碑、Gate 与任务拆解。
+- **主控台日常调度（`status` / `scan` / `merge` / `dispatch` / 一句话接管）**：阅读 [references/master-console.md](references/master-console.md)。
 - **交接模板与标准检验报告**：阅读 [references/templates.md](references/templates.md)。
 - **独立检验定级校准、R3 熔断与中文 Commit/Trailer 规范**：阅读 [references/review-and-git.md](references/review-and-git.md)。
 - **跨平台工具脚本**：
